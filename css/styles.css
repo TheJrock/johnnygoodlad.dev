@@ -10980,12 +10980,29 @@ html {
   margin: 0;
   padding: 0;
 }
+.masthead .masthead-photo {
+  display: block;
+  width: 10rem;
+  height: 10rem;
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 0.25rem solid var(--jg-white-smoke);
+  box-shadow: 0 4px 14px rgba(10, 9, 8, 0.35);
+  background-color: var(--jg-stone-brown);
+}
 @media (min-width: 992px) {
   .masthead {
     height: 100vh;
   }
   .masthead h1, .masthead .h1 {
     font-size: 5.5rem;
+  }
+  .masthead .masthead-photo {
+    width: 12rem;
+    height: 12rem;
   }
 }
 

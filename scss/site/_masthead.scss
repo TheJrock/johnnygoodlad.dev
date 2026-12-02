@@ -24,11 +24,32 @@
     padding: 0;
   }
 
+  // Circular photo above your name. Any size or shape of photo works: it's
+  // cropped to a circle around its center.
+  .masthead-photo {
+    display: block;
+    width: 10rem;
+    height: 10rem;
+    margin-left: auto;
+    margin-right: auto;
+    object-fit: cover;
+    object-position: center; // if your face sits high in the photo, try "center 25%"
+    border-radius: 50%;
+    border: 0.25rem solid var(--jg-white-smoke);
+    box-shadow: 0 4px 14px rgba($jg-black, 0.35);
+    background-color: var(--jg-stone-brown); // shown while the photo loads
+  }
+
   @include media-breakpoint-up(lg) {
     height: 100vh;
 
     h1 {
       font-size: 5.5rem;
+    }
+
+    .masthead-photo {
+      width: 12rem;
+      height: 12rem;
     }
   }
 }
