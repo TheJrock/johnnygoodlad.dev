@@ -7,37 +7,38 @@ window.addEventListener('DOMContentLoaded', event => {
 
     const sidebarWrapper = document.getElementById('sidebar-wrapper');
     let scrollToTopVisible = false;
-    // Closes the sidebar menu
     const menuToggle = document.body.querySelector('.menu-toggle');
-    menuToggle.addEventListener('click', event => {
-        event.preventDefault();
-        sidebarWrapper.classList.toggle('active');
-        _toggleMenuIcon();
-        menuToggle.classList.toggle('active');
-    })
 
-    // Closes responsive menu when a scroll trigger link is clicked
-    var scrollTriggerList = [].slice.call(document.querySelectorAll('#sidebar-wrapper .js-scroll-trigger'));
-    scrollTriggerList.map(scrollTrigger => {
-        scrollTrigger.addEventListener('click', () => {
-            sidebarWrapper.classList.remove('active');
-            menuToggle.classList.remove('active');
-            _toggleMenuIcon();
-        })
-    });
-
-    function _toggleMenuIcon() {
-        const menuToggleBars = document.body.querySelector('.menu-toggle > .fa-bars');
-        const menuToggleTimes = document.body.querySelector('.menu-toggle > .fa-xmark');
-        if (menuToggleBars) {
-            menuToggleBars.classList.remove('fa-bars');
-            menuToggleBars.classList.add('fa-xmark');
-        }
-        if (menuToggleTimes) {
-            menuToggleTimes.classList.remove('fa-xmark');
-            menuToggleTimes.classList.add('fa-bars');
+    // Opens or closes the sidebar menu, keeping the button's icon (☰ or ✕) and what it tells
+    // screen readers in step with it
+    function setMenuOpen(open) {
+        sidebarWrapper.classList.toggle('active', open);
+        menuToggle.classList.toggle('active', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu');
+        // Font Awesome swaps the <i> for an <svg> that keeps these classes, and redraws it when they change
+        const icon = menuToggle.querySelector('.fa-bars, .fa-xmark');
+        if (icon) {
+            icon.classList.remove('fa-bars', 'fa-xmark');
+            icon.classList.add(open ? 'fa-xmark' : 'fa-bars');
         }
     }
+    const menuOpen = () => sidebarWrapper.classList.contains('active');
+
+    menuToggle.addEventListener('click', () => setMenuOpen(!menuOpen()));
+
+    // Choosing a section closes the menu, so it doesn't stay over the page
+    sidebarWrapper.addEventListener('click', event => {
+        if (event.target.closest('a')) setMenuOpen(false);
+    });
+
+    // Escape closes it too, and puts focus back on the button
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menuOpen()) {
+            setMenuOpen(false);
+            menuToggle.focus();
+        }
+    });
 
     // Scroll to top button appear
     document.addEventListener('scroll', () => {
