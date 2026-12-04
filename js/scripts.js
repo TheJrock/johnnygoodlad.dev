@@ -9,6 +9,14 @@ window.addEventListener('DOMContentLoaded', event => {
     let scrollToTopVisible = false;
     const menuToggle = document.body.querySelector('.menu-toggle');
 
+    // While the menu is open, a clear layer over the rest of the page closes it on a click or tap
+    // anywhere outside it. The click goes no further, so a tap meant to close the menu doesn't also
+    // follow a link or press a button. Scrolling over it still scrolls the page.
+    const menuBackdrop = document.createElement('div');
+    menuBackdrop.className = 'menu-backdrop';
+    menuBackdrop.hidden = true;
+    sidebarWrapper.before(menuBackdrop);
+
     // Opens or closes the sidebar menu, keeping the button's icon (☰ or ✕) and what it tells
     // screen readers in step with it
     function setMenuOpen(open) {
@@ -16,6 +24,7 @@ window.addEventListener('DOMContentLoaded', event => {
         menuToggle.classList.toggle('active', open);
         menuToggle.setAttribute('aria-expanded', String(open));
         menuToggle.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu');
+        menuBackdrop.hidden = !open;
         // Font Awesome swaps the <i> for an <svg> that keeps these classes, and redraws it when they change
         const icon = menuToggle.querySelector('.fa-bars, .fa-xmark');
         if (icon) {
@@ -26,6 +35,7 @@ window.addEventListener('DOMContentLoaded', event => {
     const menuOpen = () => sidebarWrapper.classList.contains('active');
 
     menuToggle.addEventListener('click', () => setMenuOpen(!menuOpen()));
+    menuBackdrop.addEventListener('click', () => setMenuOpen(false));
 
     // Choosing a section closes the menu, so it doesn't stay over the page
     sidebarWrapper.addEventListener('click', event => {

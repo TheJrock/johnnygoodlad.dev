@@ -10865,7 +10865,7 @@ html {
 
 #sidebar-wrapper {
   position: fixed;
-  z-index: 2;
+  z-index: 3;
   right: 0;
   width: 250px;
   height: 100%;
@@ -10880,6 +10880,15 @@ html {
   width: 250px;
   transition: all 0.4s ease 0s;
   visibility: visible;
+}
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+.menu-backdrop[hidden] {
+  display: none;
 }
 
 .sidebar-nav {
